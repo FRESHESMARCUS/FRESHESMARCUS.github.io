@@ -448,7 +448,7 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
      <li>A customer fills in an enquiry form, and n8n tidies and checks the details.</li>
      <li>Valid enquiries are saved to a Leads tab in Google Sheets, and the salesperson gets an email straight away. The record is then marked as Sent.</li>
      <li>If the phone number looks wrong but the email is fine, the enquiry is still accepted and the salesperson's email carries a warning.</li>
-     <li>Invalid enquiries are saved to a separate tab with only the reason, and no personal details, and the customer is shown why.</li>
+     <li>Invalid enquiries are saved to a separate tab with the reason and no personal details, and the customer is shown why.</li>
      <li>A separate workflow emails the owner if a run fails.</li>
     </ol>
     <h4>Results so far</h4>
@@ -520,7 +520,7 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
  var root=document.documentElement;
  if(!root.classList.contains('motion'))return;
  var wide=matchMedia('(min-width:900px)');
- var sel='.about .label,.about .big,.about-grid p:not(.big),.photo,.facts>div,.work-head p,.cover,.body>h4,.body>p,.body>a,.body ol>li,.results>li,.chips,.contact .label,.contact h2,.contact-grid p,.contact .sub,.can>li,.ways>div,.foot';
+ var sel='.about .label,.about .big,.about-grid p:not(.big),.photo,.facts>div,.work-head p,.cover,.body>h4,.body>p,.body>a,.body ol>li,.results>li,.chips,.contact .label,.contact h2,.contact-grid p,.contact .sub,.can>li,.ways>div';
  var els=[].slice.call(document.querySelectorAll(sel)),masks=[].slice.call(document.querySelectorAll('.huge,.bigword'));
  els.forEach(function(el){el.classList.add('r')});
  [].forEach.call(document.querySelectorAll('.about .big,.contact h2'),function(el){el.classList.add('soft')});
@@ -530,17 +530,18 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
   function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/d);el.textContent=k<1?Math.round(to*(1-Math.pow(2,-10*k))):to;if(k<1)requestAnimationFrame(f)}
   setTimeout(function(){requestAnimationFrame(f)},450);
  }
+ var watch=new Map();
  var io=new IntersectionObserver(function(entries){
   var hit=entries.filter(function(e){return e.isIntersecting}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left});
   hit.forEach(function(e,i){
-   var el=e.target,d=Math.min(i,6)*0.08;io.unobserve(el);
+   var t=e.target,el=watch.get(t)||t,d=Math.min(i,6)*0.08;io.unobserve(t);
    if(el.classList.contains('m')){[].forEach.call(el.querySelectorAll('.ln'),function(ln,j){ln.style.setProperty('--d',(d+j*0.12)+'s')});el.classList.add('in');return}
    el.style.setProperty('--d',d+'s');el.classList.add('in');
    var c=el.querySelector('.count');if(c)count(c);
    setTimeout(function(){el.classList.remove('r','in','soft');el.style.removeProperty('--d')},(d+1.9)*1000);
   });
  },{rootMargin:'0px 0px -12% 0px',threshold:0.12});
- els.concat(masks).forEach(function(el){io.observe(el)});
+ els.concat(masks).forEach(function(el){var t=el.classList.contains('cover')?el.parentElement:el;watch.set(t,el);io.observe(t)});
  var word=document.querySelector('.word'),huge=document.querySelector('.huge'),big=document.querySelector('.bigword'),bands=[].slice.call(document.querySelectorAll('.about,.contact')),ticking=false;
  function clamp(v){return v<0?0:v>1?1:v}
  function scrub(){
