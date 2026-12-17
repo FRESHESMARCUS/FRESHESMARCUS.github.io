@@ -1,0 +1,177 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: site
+    label: Website content
+    type: file
+    path: _data/site.yml
+    fields:
+      - name: settings
+        label: Basic settings
+        type: object
+        fields:
+          - name: name
+            label: Your name (top of the page and footer)
+            type: string
+            required: true
+          - name: location
+            label: Location
+            type: string
+          - name: page_title
+            label: Browser tab title
+            type: string
+            required: true
+          - name: search_description
+            label: Search engine description
+            type: text
+            description: The short summary Google can show under your site's name.
+          - name: share_description
+            label: Link preview description
+            type: text
+            description: Shown when your link is shared on WhatsApp, LinkedIn or X.
+      - name: hero
+        label: Top of the page
+        type: object
+        fields:
+          - name: headline_start
+            label: Headline, first part
+            type: text
+          - name: headline_underlined
+            label: Headline, underlined words
+            type: string
+          - name: headline_end
+            label: Headline, last part
+            type: string
+          - name: intro
+            label: Intro paragraph
+            type: text
+          - name: tools
+            label: Tools list
+            type: string
+            list: true
+      - name: about
+        label: About me
+        type: object
+        fields:
+          - name: intro
+            label: First paragraph (large text)
+            type: text
+          - name: paragraphs
+            label: More paragraphs
+            type: text
+            list: true
+          - name: photo
+            label: Photo
+            type: image
+            description: A portrait photo works best (about 4:5).
+          - name: photo_description
+            label: Photo description
+            type: string
+            description: Describes the photo for screen readers.
+          - name: facts
+            label: Facts beside the photo
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: value
+                label: Text
+                type: text
+                description: Each new line shows as a new line on the site.
+      - name: projects_section
+        label: Projects section
+        type: object
+        fields:
+          - name: intro
+            label: Intro text
+            type: text
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Project name
+            type: string
+            required: true
+          - name: status
+            label: Status line
+            type: string
+          - name: big_number
+            label: Big number
+            type: number
+          - name: after_number
+            label: Words after the big number
+            type: string
+          - name: number_caption
+            label: Caption under the number
+            type: string
+          - name: problem
+            label: The problem
+            type: text
+          - name: steps
+            label: What I built (numbered steps)
+            type: text
+            list: true
+            description: You can make words bold by putting ** on each side.
+          - name: extra_paragraph
+            label: Extra paragraph after the steps (optional)
+            type: text
+          - name: results
+            label: Results so far
+            type: text
+            list: true
+            description: You can make words bold by putting ** on each side.
+          - name: tools
+            label: Tools
+            type: string
+            list: true
+          - name: note
+            label: Small note (optional)
+            type: text
+          - name: link
+            label: Link (for example, the GitHub repo)
+            type: string
+          - name: link_text
+            label: Link text
+            type: string
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro paragraph
+            type: text
+          - name: services_heading
+            label: Services heading
+            type: string
+          - name: services
+            label: What I can build for you
+            type: text
+            list: true
+          - name: email
+            label: Email
+            type: string
+          - name: whatsapp
+            label: WhatsApp number
+            type: string
+            description: Include the country code, for example +234 906 346 8586.
+          - name: linkedin_link
+            label: LinkedIn profile link
+            type: string
+          - name: linkedin_name
+            label: LinkedIn link text
+            type: string
+          - name: github_username
+            label: GitHub username
+            type: string
+          - name: x_username
+            label: X username (without @)
+            type: string
