@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamin "Freshes" Marcus | AI automations for sales</title>
+<meta name="description" content="I build AI automations that find sales leads and get them to the right person fast. n8n workflows by Benjamin &quot;Freshes&quot; Marcus, Abuja, Nigeria.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Benjamin &quot;Freshes&quot; Marcus | AI automations for sales">
+<meta property="og:description" content="I build AI automations that find sales leads and get them to the right person fast.">
+<meta property="og:url" content="https://freshesmarcus.github.io/">
+<meta property="og:image" content="https://freshesmarcus.github.io/benjamin-marcus.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f2f1ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151515'/%3E%3Ctext x='14' y='46' font-family='Arial,sans-serif' font-weight='800' font-size='40' fill='%23f2f1ee'%3Ef%3C/text%3E%3Ccircle cx='46' cy='42' r='5' fill='%23d4200f'/%3E%3C/svg%3E">
+<script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion")}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f1ee,#121413);--ink:light-dark(#151515,#ecebe7);--soft:light-dark(#55595c,#a9adaf);
+--line:light-dark(#d9d7d1,#2c302f);--red:light-dark(#d4200f,#ff6a5c);--on:light-dark(#ffffff,#121413);
+--sage:light-dark(#4b5a55,#26302d);--sage-ink:light-dark(#eef2ef,#e6ece9);--sage-soft:light-dark(#c9d4cf,#a9b8b2);
+--slateband:light-dark(#3c4a52,#1b2428);--slate-ink:light-dark(#e7eef1,#e3ebee);--slate-soft:light-dark(#b9c8cf,#9fb1b9);
+--card:light-dark(#ffffff,#1b1e1d);--tint1:light-dark(#e7d9cf,#2e2622);--tint2:light-dark(#d6e0e4,#1f2a2f);
+--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Inter Tight",Inter,system-ui,sans-serif;
+--gut:max(4vw,16px);--r:28px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;scrollbar-color:var(--line) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+p{margin:0 0 14px;max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+::selection{background:var(--red);color:var(--on)}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--gut)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px}
+
+/* floating pill menu */
+.navbar{position:sticky;top:10px;z-index:10;padding-inline:var(--gut);margin-top:10px}
+.pill{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:16px;background:light-dark(#1a1a1a,#ecebe7);color:light-dark(#f2f1ee,#151515);border-radius:999px;padding:8px 8px 8px 24px}
+.brand{font-family:var(--sans);text-transform:none;font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand b{color:var(--red)}
+.pill .links{display:flex;gap:4px;margin:0 auto}
+.pill .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;border-radius:999px}
+.pill .links a:hover{background:light-dark(#2e2e2e,#d9d8d3)}
+.talk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:light-dark(#f2f1ee,#151515);color:light-dark(#151515,#f2f1ee);text-decoration:none}
+.talk:hover{background:var(--red);color:var(--on)}
+
+/* hero */
+.hero{padding-top:clamp(28px,5vw,64px)}
+.meta{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--soft)}
+.meta span span+span{margin-left:14px}
+.word{display:block;font-weight:800;font-size:clamp(64px,18.5vw,268px);line-height:.86;letter-spacing:-.065em;margin:clamp(18px,3vw,36px) 0 clamp(24px,4vw,48px) -.04em;white-space:nowrap}
+.word b{color:var(--red)}
+.word>span,.bigword>span{display:block}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:end;padding-bottom:clamp(48px,7vw,104px)}
+.hero h1{font-size:clamp(32px,4.4vw,60px);font-weight:600;letter-spacing:-.03em;line-height:1.04}
+.scribble{position:relative;white-space:nowrap}
+.scribble svg{position:absolute;left:0;right:0;bottom:-.2em;width:100%;height:.32em;overflow:visible}
+.scribble path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--soft);margin-top:24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--red);border-color:var(--red);color:var(--on)}
+.btn:not(.main):hover{background:var(--ink);color:var(--bg)}
+.dots{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 48px;list-style:none;padding:0;margin:30px 0 0;color:var(--soft)}
+.dots li::before{content:"\2022\00a0\00a0"}
+.art{margin:0;background:var(--card);border-radius:var(--r);padding:clamp(12px,2vw,26px);
+ --slate:light-dark(#2e6f8e,#7fb6d1);--rule:var(--line);--panel:light-dark(#eceae5,#242827)}
+.art svg{display:block;width:100%;height:auto}
+.art .t{font:600 13px var(--sans);fill:var(--ink)}
+.art .s{font:500 11.5px var(--sans);fill:var(--soft)}
+.art .w{font:600 11px var(--sans);fill:var(--on)}
+.art .wi{fill:var(--bg)}
+
+/* about band */
+.about{background:var(--sage);color:var(--sage-ink);padding-block:clamp(56px,8vw,120px);border-radius:var(--r) var(--r) 0 0}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px)}
+.about .label{color:var(--sage-soft);margin-bottom:18px}
+.about .big{font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.18;max-width:26ch;margin-bottom:28px}
+.about p{color:var(--sage-soft);font-size:18px}
+.photo{display:block;width:100%;max-width:440px;align-self:start;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:var(--r);background:light-dark(#56665f,#2d3834)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px 32px;margin:clamp(40px,6vw,72px) 0 0;padding:28px 0 0;border-top:1px solid light-dark(#6c7b75,#3b4743)}
+.facts dt{color:var(--sage-soft);margin-bottom:6px}
+.facts dd{margin:0;font-weight:600}
+
+/* projects */
+.work{padding-block:clamp(56px,8vw,120px)}
+.work-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px 48px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.huge{font-size:clamp(72px,13vw,190px);font-weight:800;letter-spacing:-.06em;line-height:.82;margin-left:-.04em}
+.work-head p{color:var(--soft);font-size:18px;margin:0}
+.proj{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.cover{border-radius:var(--r);padding:clamp(20px,2.4vw,30px);min-height:clamp(320px,34vw,460px);display:flex;flex-direction:column;justify-content:space-between;align-self:start;position:sticky;top:96px}
+.cover.one{background:var(--tint1)}
+.cover.two{background:var(--tint2)}
+.tag{align-self:flex-start;background:var(--card);color:var(--ink);border-radius:16px;line-height:1.45;padding:8px 14px;font-size:12px}
+.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;font-style:normal}
+.one .tag i{background:var(--red)}
+.two .tag i{background:light-dark(#2e6f8e,#7fb6d1)}
+.cover .num{font-size:clamp(56px,7vw,104px);font-weight:800;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.cover .cap{color:var(--soft);margin-top:8px}
+.cover h3{font-size:clamp(26px,2.6vw,36px);margin-top:18px}
+.body h4{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:26px 0 8px}
+.body h4:first-child{margin-top:4px}
+.body ol{margin:0 0 14px;padding-left:22px;max-width:62ch}
+.body ol li{margin-bottom:6px;padding-left:4px}
+.results{list-style:none;padding:0;margin:0}
+.results li{padding:12px 0;border-bottom:1px solid var(--line)}
+.results li:last-child{border-bottom:0}
+.results strong{font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;background:var(--card)}
+.note{color:var(--soft);font-size:15px;margin-top:16px}
+.repo{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:10px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
+.repo:hover{background:var(--ink);color:var(--bg)}
+
+/* contact band */
+.contact{background:var(--slateband);color:var(--slate-ink);border-radius:var(--r) var(--r) 0 0;padding-top:clamp(56px,8vw,120px);overflow:hidden}
+.contact .label{color:var(--slate-soft);margin-bottom:18px}
+.contact h2{font-size:clamp(40px,6vw,88px);letter-spacing:-.045em;line-height:.95;max-width:12ch}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:clamp(32px,4vw,56px)}
+.contact p{color:var(--slate-soft);font-size:18px}
+.contact .sub{color:var(--slate-soft);margin-top:28px;letter-spacing:.06em;line-height:1.4}
+.can{list-style:none;padding:0;margin:20px 0 0}
+.can li{padding:12px 0;border-top:1px solid light-dark(#566670,#33424a)}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px 32px;align-content:start}
+.ways .mono{display:block;color:var(--slate-soft);margin-bottom:8px}
+.ways a{overflow-wrap:anywhere;font-size:20px;font-weight:600;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.ways a:hover{text-decoration:underline}
+.ph{display:inline-block;border:1.5px dashed light-dark(#f19a90,#ff8b7f);color:light-dark(#ffd2cc,#ffb2a9);border-radius:999px;padding:6px 14px;font-weight:600}
+.contact a:focus-visible{outline-color:light-dark(#ffb2a9,#ff8b7f)}
+.bigword{display:block;font-weight:800;font-size:clamp(64px,18.5vw,268px);line-height:.86;letter-spacing:-.065em;margin:clamp(56px,8vw,112px) 0 0 -.04em;color:light-dark(#4b5a62,#26333a);white-space:nowrap;user-select:none}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px;color:var(--slate-soft);border-top:1px solid light-dark(#566670,#33424a)}
+
+@media(max-width:900px){
+ .hero-grid,.about-grid,.proj,.contact-grid,.work-head{grid-template-columns:minmax(0,1fr)}
+ .cover{position:relative;top:auto;min-height:280px}
+ .photo{max-width:280px;aspect-ratio:1}
+}
+@media(max-width:700px){
+ .navbar{position:static}
+ html{scroll-padding-top:16px}
+ .pill{flex-wrap:wrap;border-radius:26px;padding:6px 6px 6px 18px;gap:4px}
+ .pill .links{order:3;width:100%;margin:0 0 0 -14px;justify-content:flex-start}
+ .talk{margin-left:auto;padding:0 16px}
+ .meta span span+span{margin-left:10px}
+ .dots{gap:6px 28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* scroll side bar (wide screens) and top progress line (narrow screens) */
+.rail{display:none}
+.topline{position:fixed;left:0;right:0;top:0;height:3px;z-index:30;pointer-events:none}
+.topline i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--p,0))}
+@media(min-width:1100px){
+ body{padding-left:88px}
+ .topline{display:none}
+ .rail{display:flex;flex-direction:column;align-items:center;position:fixed;left:22px;top:50%;transform:translateY(-50%);height:min(64vh,560px);width:44px;z-index:9}
+ .rail ol{position:relative;list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between;width:100%}
+ .rail .track{position:absolute;left:50%;top:6px;bottom:6px;width:2px;margin-left:-1px;background:var(--line);border-radius:2px;overflow:hidden}
+ .rail .track i{position:absolute;inset:0;background:var(--red);transform-origin:top;transform:scaleY(var(--p,0))}
+ .rail li{position:relative;display:flex;justify-content:center}
+ .rail a{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:0;text-decoration:none;color:var(--soft);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+ .rail .dot{width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+ .rail .n{background:var(--bg);padding:2px 0;transition:color .3s}
+ .rail .t{writing-mode:vertical-rl;transform:rotate(180deg);background:var(--bg);padding:6px 0;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+ .rail li.passed .dot{background:var(--ink);border-color:var(--ink)}
+ .rail li.on .dot{background:var(--red);border-color:var(--red);transform:scale(1.5)}
+ .rail li.on .n{color:var(--red)}
+ .rail li.on .t,.rail a:hover .t,.rail a:focus-visible .t{max-height:120px;opacity:1;color:var(--ink)}
+ .rail a:focus-visible{outline-offset:2px}
+ .rail .pct{margin-top:14px;font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:reduce){.rail .dot,.rail .n,.rail .t{transition:none}}
+
+/* cinematic motion: only when the motion class is set (JS on, reduced motion off) */
+:root{--ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+.btn,.talk,.repo,.pill .links a{transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.btn span,.repo span,.talk span{display:inline-block;transition:transform .5s var(--ease)}
+.btn.main:hover span{transform:translateY(3px)}
+.talk:hover span{transform:translateX(4px)}
+.repo:hover span{transform:translate(3px,-3px)}
+@keyframes drop{from{opacity:0;transform:translate3d(0,-28px,0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{opacity:0;transform:translate3d(0,32px,0)}}
+@keyframes upBlur{from{opacity:0;transform:translate3d(0,36px,0);filter:blur(12px)}}
+@keyframes lineUp{from{transform:translate3d(0,110%,0) rotate(5deg)}}
+@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes zoomIn{from{opacity:0;transform:translate3d(0,48px,0) scale(.94)}}
+@keyframes draw{0%{stroke-dashoffset:1;marker-end:none}99%{marker-end:none}100%{stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.28)}100%{transform:scale(1)}}
+html.motion .pill{animation:drop 1s var(--ease) both .05s}
+html.motion .meta{animation:fade 1.4s var(--ease) both .25s}
+html.motion .word>span,html.motion .bigword>span{overflow:hidden;padding:0 .06em .22em;margin:0 -.06em -.22em}
+html.motion .huge{overflow:hidden;padding:0 .06em .22em;margin:0 -.06em -.22em -.1em}
+html.motion .word .ln{display:inline-block;transform-origin:0 100%;animation:lineUp 1.6s var(--ease) both .15s}
+html.motion .word>span+span .ln{animation-delay:.3s}
+html.motion .hero h1{animation:up 1.2s var(--ease) both .6s}
+html.motion .scribble svg{animation:wipe 1s var(--ease-io) both 1.3s}
+html.motion .lede{animation:up 1.2s var(--ease) both .75s}
+html.motion .btns{animation:up 1.2s var(--ease) both .85s}
+html.motion .dots{animation:up 1.2s var(--ease) both .95s}
+html.motion .art{animation:zoomIn 1.5s var(--ease) both .5s}
+html.motion .art .flow{stroke-dasharray:1;animation:draw 1s var(--ease-io) both 1.25s}
+html.motion .art .flow+.flow{animation-delay:1.5s}
+html.motion .art .flow+.flow+.flow{animation-delay:1.75s}
+html.motion .art .badge{transform-box:fill-box;transform-origin:center;animation:pop .7s var(--ease) both 2.1s}
+
+/* scroll reveals (classes added by the script) */
+html.motion .r{opacity:0;transform:translate3d(0,28px,0);transition:opacity 1s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s),filter 1.1s var(--ease) var(--d,0s)}
+html.motion .r.in{opacity:1;transform:none;filter:none}
+html.motion .photo.r:not(.in){transform:translate3d(0,28px,0) scale(.96)}
+html.motion .m .ln{display:inline-block;transform:translate3d(0,110%,0) rotate(4deg);transform-origin:0 100%;transition:transform 1.5s var(--ease) var(--d,0s)}
+html.motion .m.in .ln{transform:none}
+html.motion .cover.r{opacity:1;transform:none;clip-path:inset(100% 0 0 0 round var(--r));transition:clip-path 1.4s var(--ease)}
+html.motion .cover.r.in{clip-path:inset(0 0 0 0 round var(--r))}
+html.motion .cover.r>*{opacity:0;translate:0 20px;transition:opacity .9s var(--ease) .5s,translate 1.2s var(--ease) .5s}
+html.motion .cover.r.in>*{opacity:1;translate:0 0}
+@media(min-width:900px){
+ html.motion .r{transform:translate3d(0,48px,0)}
+ html.motion .r.soft:not(.in){filter:blur(10px)}
+ html.motion .hero h1{animation-name:upBlur}
+ /* scroll-linked drift and band reveal */
+ html.motion .word>span:first-child{translate:calc(var(--sy,0)*-.07px) calc(var(--sy,0)*-.05px)}
+ html.motion .word>span+span{translate:calc(var(--sy,0)*.05px) calc(var(--sy,0)*-.05px)}
+ html.motion .huge{translate:calc((var(--q,.5) - .5)*-10vw) 0}
+ html.motion .bigword>span:first-child{translate:calc((var(--q,1) - 1)*12vw) 0}
+ html.motion .bigword>span+span{translate:calc((1 - var(--q,1))*12vw) 0}
+ html.motion .about{clip-path:inset(0 calc((1 - var(--e,1))*4.5%) round var(--r) var(--r) 0 0)}
+ html.motion .contact{clip-path:inset(0 calc((1 - var(--e,1))*4.5%) round var(--r) var(--r) 0 0)}
+}
+@media(prefers-reduced-motion:reduce){
+ html.motion *{animation:none!important;transition:none!important}
+ html.motion .r,html.motion .cover.r>*{opacity:1!important;transform:none!important;translate:none!important;filter:none!important}
+ html.motion .cover.r,html.motion .about,html.motion .contact{clip-path:none!important}
+ html.motion .m .ln{transform:none!important}
+ .btn span,.repo span,.talk span{transition:none;transform:none!important}
+}
+@media print{
+ html.motion .r,html.motion .cover.r>*{opacity:1!important;transform:none!important;translate:none!important;filter:none!important}
+ html.motion .cover.r,html.motion .about,html.motion .contact{clip-path:none!important}
+ html.motion .m .ln,html.motion .word .ln{transform:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="navbar">
+ <nav class="pill mono" aria-label="Main">
+  <a class="brand" href="#home">freshes<b>.</b></a>
+  <div class="links">
+   <a href="#about">About</a>
+   <a href="#projects">Projects</a>
+   <a href="#contact">Contact</a>
+  </div>
+  <a class="talk" href="#contact">Let's talk <span aria-hidden="true">&rarr;</span></a>
+ </nav>
+</div>
+
+<div class="topline" aria-hidden="true"><i></i></div>
+<nav class="rail" aria-label="Page sections">
+ <ol>
+  <li class="track" aria-hidden="true"><i></i></li>
+  <li data-s="home"><a href="#home"><span class="dot"></span><span class="n">01</span><span class="t">Home</span></a></li>
+  <li data-s="about"><a href="#about"><span class="dot"></span><span class="n">02</span><span class="t">About</span></a></li>
+  <li data-s="projects"><a href="#projects"><span class="dot"></span><span class="n">03</span><span class="t">Projects</span></a></li>
+  <li data-s="contact"><a href="#contact"><span class="dot"></span><span class="n">04</span><span class="t">Contact</span></a></li>
+ </ol>
+ <span class="pct mono" aria-hidden="true">0%</span>
+</nav>
+
+<main id="main">
+<section class="hero" id="home">
+ <div class="wrap">
+  <div class="meta mono">
+   <span>Benjamin "Freshes" Marcus</span>
+   <span><span>Abuja, Nigeria</span><span id="clock">UTC+1</span></span>
+  </div>
+  <span class="word" aria-hidden="true"><span><span class="ln">Benjamin</span></span><span><span class="ln">Marcus<b>.</b></span></span></span>
+  <div class="hero-grid">
+   <div>
+    <h1>I build AI automations that find sales leads and get them to <span class="scribble">the right person<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C40 3 90 2 140 5 S190 9 198 4"/></svg></span> fast.</h1>
+    <p class="lede">I'm a Sales Manager, and I build n8n workflows that do the manual side of lead handling for you: they find the opportunities, sort and log them, and alert the person who needs to act.</p>
+    <div class="btns">
+     <a class="btn main" href="#projects">See my work <span aria-hidden="true">&darr;</span></a>
+     <a class="btn" href="#contact">Contact me</a>
+    </div>
+    <ul class="dots mono" aria-label="Tools I use">
+     <li>n8n</li><li>Google Sheets</li><li>Google Gemini</li><li>Gmail</li><li>Docker</li>
+    </ul>
+   </div>
+   <figure class="art">
+<svg viewBox="0 0 520 440" role="img" aria-label="Drawing of a lead moving through a workflow: a form or tender comes in, AI sorts it, it is logged in a sheet, and an alert email goes out">
+    <defs>
+     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--slate)"/></marker>
+    </defs>
+    <!-- flow lines -->
+    <path class="flow" pathLength="1" d="M178 92 C230 92 236 150 262 176" fill="none" stroke="var(--slate)" stroke-width="3" marker-end="url(#ah)"/>
+    <path class="flow" pathLength="1" d="M300 262 C300 300 230 300 196 318" fill="none" stroke="var(--slate)" stroke-width="3" marker-end="url(#ah)"/>
+    <path class="flow" pathLength="1" d="M240 368 C300 380 330 380 352 372" fill="none" stroke="var(--slate)" stroke-width="3" marker-end="url(#ah)"/>
+
+    <!-- 1 incoming: form / tender page -->
+    <rect x="30" y="34" width="150" height="128" rx="8" fill="var(--rule)" transform="translate(7 8)"/>
+    <rect x="30" y="34" width="150" height="128" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="30" y="34" width="150" height="26" rx="8" fill="var(--ink)"/>
+    <rect x="30" y="50" width="150" height="10" fill="var(--ink)"/>
+    <text x="42" y="52" class="w wi">New enquiry</text>
+    <rect x="44" y="74" width="122" height="14" rx="3" fill="var(--panel)"/>
+    <rect x="44" y="96" width="122" height="14" rx="3" fill="var(--panel)"/>
+    <rect x="44" y="118" width="80" height="14" rx="3" fill="var(--panel)"/>
+    <rect x="44" y="140" width="56" height="14" rx="3" fill="var(--red)"/>
+    <text x="30" y="190" class="s">Form or tender page</text>
+
+    <!-- 2 AI sorting -->
+    <circle cx="300" cy="216" r="50" fill="var(--rule)" transform="translate(6 7)"/>
+    <circle cx="300" cy="216" r="50" fill="var(--slate)"/>
+    <path d="M262 190 A50 50 0 0 1 340 186" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+    <text x="300" y="212" text-anchor="middle" class="w" style="font-size:14px">AI sorts</text>
+    <text x="300" y="230" text-anchor="middle" class="w" style="font-weight:500">each one</text>
+    <g transform="translate(362 166)">
+     <rect width="62" height="22" rx="3" fill="var(--red)"/><text x="31" y="15" text-anchor="middle" class="w">GO</text>
+     <rect y="28" width="62" height="22" rx="3" fill="var(--ink)"/><text x="31" y="43" text-anchor="middle" class="w wi">VERIFY</text>
+     <rect y="56" width="62" height="22" rx="3" fill="var(--card)" stroke="var(--ink)"/><text x="31" y="71" text-anchor="middle" class="t" style="font-size:11px">PARTNER</text>
+     <rect y="84" width="62" height="22" rx="3" fill="var(--card)" stroke="var(--rule)"/><text x="31" y="99" text-anchor="middle" class="s">NO-GO</text>
+    </g>
+
+    <!-- 3 sheet -->
+    <rect x="56" y="300" width="184" height="104" rx="6" fill="var(--rule)" transform="translate(7 8)"/>
+    <rect x="56" y="300" width="184" height="104" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="57" y="301" width="182" height="20" rx="5" fill="var(--panel)"/>
+    <g stroke="var(--rule)" stroke-width="1.5">
+     <path d="M57 342H239M57 362H239M57 382H239"/>
+     <path d="M110 301V403M180 301V403"/>
+    </g>
+    <rect x="186" y="327" width="46" height="10" rx="2" fill="var(--red)"/>
+    <rect x="186" y="347" width="46" height="10" rx="2" fill="var(--ink)"/>
+    <rect x="186" y="367" width="46" height="10" rx="2" fill="var(--rule)"/>
+    <text x="56" y="428" class="s">Logged in Google Sheets</text>
+
+    <!-- 4 email alert -->
+    <rect x="356" y="320" width="136" height="88" rx="6" fill="var(--rule)" transform="translate(7 8)"/>
+    <rect x="356" y="320" width="136" height="88" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M358 324 L424 368 L490 324" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M358 404 L408 360 M490 404 L440 360" fill="none" stroke="var(--rule)" stroke-width="2"/>
+    <g class="badge"><circle cx="488" cy="322" r="15" fill="var(--red)"/>
+    <text x="488" y="327" text-anchor="middle" class="w" style="font-size:13px">1</text></g>
+    <text x="356" y="428" class="s">Alert to the right person</text>
+   </svg>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div class="about-grid">
+   <div>
+    <h2 class="label mono">About me</h2>
+    <p class="big">I'm Benjamin Marcus, and most people call me Freshes. I work as a Sales Manager at Allday Technologies Ltd, and in 2026 I started my own IT reseller business, ESGN Tech Services.</p>
+    <p>In n8n, I build automations for problems I see in sales, like spotting the right opportunities in time and getting each enquiry logged and in front of the right person. The tender system below runs for my own business.</p>
+    <p>I hold a BSc in Estate Management and an ND in Civil Engineering. I test and document each workflow, including what it can't do yet.</p>
+   </div>
+   <img class="photo" src="benjamin-marcus.jpg" width="460" height="460" loading="lazy" decoding="async" alt="Portrait of Benjamin Marcus in a blue checked shirt">
+  </div>
+  <dl class="facts">
+   <div><dt class="mono">Now</dt><dd>Sales Manager, Allday Technologies Ltd</dd></div>
+   <div><dt class="mono">My business</dt><dd>Founder, ESGN Tech Services (2026)</dd></div>
+   <div><dt class="mono">Education</dt><dd>BSc Estate Management<br>ND Civil Engineering</dd></div>
+   <div><dt class="mono">Based in</dt><dd>Abuja, Nigeria (UTC+1)</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="work" id="projects">
+ <div class="wrap">
+  <div class="work-head">
+   <h2 class="huge"><span class="ln">projects</span></h2>
+   <p>Two n8n workflows I designed and built. The results come from each project's own test records on GitHub.</p>
+  </div>
+
+  <article class="proj">
+   <div class="cover one">
+    <span class="tag mono"><i></i>Completed · V1 in a live pilot since 26 Nov 2026</span>
+    <div>
+     <div class="num"><span class="count" data-to="24">24</span> of 30</div>
+     <div class="cap">documented tests passed</div>
+     <h3>ESGN Tender Intelligence</h3>
+    </div>
+   </div>
+   <div class="body">
+    <h4>The problem</h4>
+    <p>ESGN Tech Services sells software licences and IT equipment to institutions. The tenders that fit are posted on eTenders Nigeria among many that don't, and checking the site by hand was slow and easy to forget, so good opportunities were missed or found too late.</p>
+    <h4>What I built</h4>
+    <ol>
+     <li>Every 6 hours, n8n reads the ICT and Software category of eTenders Nigeria.</li>
+     <li>It opens each tender, reads the submission deadline and drops the ones that have closed.</li>
+     <li>Google Gemini sorts each remaining tender into GO, VERIFY, PARTNER or NO-GO, with a reason. Anything it can't place goes to VERIFY for a person to check.</li>
+     <li>Every tender is logged in Google Sheets, and GO and VERIFY tenders send one email alert each.</li>
+     <li>A separate workflow emails me if a run fails.</li>
+    </ol>
+    <p>An early version emailed the same tender on every run, and one tender sent five identical alerts. I traced the cause and fixed it, so a tender that has already been alerted is now skipped.</p>
+    <h4>Results so far</h4>
+    <ul class="results">
+     <li><strong>4 runs a day</strong> scheduled in the live pilot</li>
+     <li>On 27 Nov, a tender that had already been alerted was skipped, with no repeat email.</li>
+     <li>On 28 Nov, two real network failures each sent me an error alert.</li>
+    </ul>
+    <h4>Tools</h4>
+    <ul class="chips"><li>n8n (self-hosted, Docker)</li><li>Google Gemini</li><li>Google Sheets</li><li>Gmail</li></ul>
+    <p class="note">Time saved hasn't been measured yet.</p>
+    <a class="repo" href="https://github.com/FRESHESMARCUS/esgn-tender-intelligence">See the code and test record on GitHub <span aria-hidden="true">&nearr;</span></a>
+   </div>
+  </article>
+
+  <article class="proj">
+   <div class="cover two">
+    <span class="tag mono"><i></i>Working demo · not yet in live use</span>
+    <div>
+     <div class="num"><span class="count" data-to="19">19</span> passed</div>
+     <div class="cap">0 failed, 60 still to run, from 79 defined tests</div>
+     <h3>Sales Enquiry Assistant</h3>
+    </div>
+   </div>
+   <div class="body">
+    <h4>The problem</h4>
+    <p>When sales enquiries are handled by hand, details go missing, replies are slow, staff type the same data again, and when something breaks nobody notices.</p>
+    <h4>What I built</h4>
+    <ol>
+     <li>A customer fills in an enquiry form, and n8n tidies and checks the details.</li>
+     <li>Valid enquiries are saved to a Leads tab in Google Sheets, and the salesperson gets an email straight away. The record is then marked as Sent.</li>
+     <li>If the phone number looks wrong but the email is fine, the enquiry is still accepted and the salesperson's email carries a warning.</li>
+     <li>Invalid enquiries are saved to a separate tab with only the reason, and no personal details, and the customer is shown why.</li>
+     <li>A separate workflow emails the owner if a run fails.</li>
+    </ol>
+    <h4>Results so far</h4>
+    <ul class="results">
+     <li>In a deliberate failure test, the owner alert email arrived automatically.</li>
+     <li>Valid and invalid enquiries each took the right path in controlled test runs.</li>
+    </ul>
+    <h4>Tools</h4>
+    <ul class="chips"><li>n8n</li><li>n8n Forms</li><li>Google Sheets</li><li>Gmail</li></ul>
+    <p class="note">This is a demo built and tested with test enquiries. It hasn't been used with real customers.</p>
+    <a class="repo" href="https://github.com/FRESHESMARCUS/sales-enquiry-assistant">See the case study and screenshots on GitHub <span aria-hidden="true">&nearr;</span></a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <p class="label mono">Contact</p>
+  <h2>Let's talk about your leads</h2>
+  <div class="contact-grid">
+   <div>
+    <p>If enquiries or opportunities are slipping through in your business, tell me how you handle them today and I'll suggest what an automation could do for you.</p>
+    <h3 class="mono sub">What I can build for you</h3>
+    <ul class="can">
+     <li>Lead capture from a form into Google Sheets, with an instant email to your salesperson</li>
+     <li>AI sorting of leads, enquiries or tenders, with a reason for each</li>
+     <li>Error alerts and duplicate protection for an n8n workflow you already have</li>
+    </ul>
+   </div>
+   <div class="ways">
+    <div><span class="mono">Email</span><a href="mailto:marcusautomations@gmail.com">marcusautomations@gmail.com</a></div>
+    <div><span class="mono">WhatsApp</span><a href="https://wa.me/2349063468586">+234 906 346 8586</a></div>
+    <div><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/benjamin-marcus-2862a8272/">Benjamin Marcus</a></div>
+    <div><span class="mono">GitHub</span><a href="https://github.com/FRESHESMARCUS">FRESHESMARCUS</a></div>
+    <div><span class="mono">X</span><a href="https://x.com/freshesmarcus">@freshesmarcus</a></div>
+   </div>
+  </div>
+  <span class="bigword" aria-hidden="true"><span><span class="ln">Benjamin</span></span><span><span class="ln">Marcus.</span></span></span>
+  <footer class="foot mono">
+   <span>© 2026 Benjamin "Freshes" Marcus</span>
+   <span>Abuja, Nigeria</span>
+  </footer>
+ </div>
+</section>
+</main>
+
+<script>
+(function(){
+ var root=document.documentElement,items=[].slice.call(document.querySelectorAll('.rail li[data-s]')),pct=document.querySelector('.rail .pct'),ticking=false,last='';
+ var secs=items.map(function(li){return document.getElementById(li.getAttribute('data-s'))});
+ function update(){
+  ticking=false;
+  var max=root.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  root.style.setProperty('--p',p.toFixed(4));
+  if(pct)pct.textContent=Math.round(p*100)+'%';
+  var line=innerHeight*0.4,cur=0;
+  secs.forEach(function(sec,i){if(sec&&sec.getBoundingClientRect().top<=line)cur=i});
+  if(p>0.995)cur=secs.length-1;
+  items.forEach(function(li,i){
+   li.classList.toggle('on',i===cur);li.classList.toggle('passed',i<cur);
+   var a=li.querySelector('a');if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+  });
+ }
+ function ask(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);update();
+})();
+(function(){
+ var root=document.documentElement;
+ if(!root.classList.contains('motion'))return;
+ var wide=matchMedia('(min-width:900px)');
+ var sel='.about .label,.about .big,.about-grid p:not(.big),.photo,.facts>div,.work-head p,.cover,.body>h4,.body>p,.body>a,.body ol>li,.results>li,.chips,.contact .label,.contact h2,.contact-grid p,.contact .sub,.can>li,.ways>div,.foot';
+ var els=[].slice.call(document.querySelectorAll(sel)),masks=[].slice.call(document.querySelectorAll('.huge,.bigword'));
+ els.forEach(function(el){el.classList.add('r')});
+ [].forEach.call(document.querySelectorAll('.about .big,.contact h2'),function(el){el.classList.add('soft')});
+ masks.forEach(function(el){el.classList.add('m')});
+ function count(el){
+  var to=+el.getAttribute('data-to'),t0=0,d=1500;el.textContent='0';
+  function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/d);el.textContent=k<1?Math.round(to*(1-Math.pow(2,-10*k))):to;if(k<1)requestAnimationFrame(f)}
+  setTimeout(function(){requestAnimationFrame(f)},450);
+ }
+ var io=new IntersectionObserver(function(entries){
+  var hit=entries.filter(function(e){return e.isIntersecting}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left});
+  hit.forEach(function(e,i){
+   var el=e.target,d=Math.min(i,6)*0.08;io.unobserve(el);
+   if(el.classList.contains('m')){[].forEach.call(el.querySelectorAll('.ln'),function(ln,j){ln.style.setProperty('--d',(d+j*0.12)+'s')});el.classList.add('in');return}
+   el.style.setProperty('--d',d+'s');el.classList.add('in');
+   var c=el.querySelector('.count');if(c)count(c);
+   setTimeout(function(){el.classList.remove('r','in','soft');el.style.removeProperty('--d')},(d+1.9)*1000);
+  });
+ },{rootMargin:'0px 0px -12% 0px',threshold:0.12});
+ els.concat(masks).forEach(function(el){io.observe(el)});
+ var word=document.querySelector('.word'),huge=document.querySelector('.huge'),big=document.querySelector('.bigword'),bands=[].slice.call(document.querySelectorAll('.about,.contact')),ticking=false;
+ function clamp(v){return v<0?0:v>1?1:v}
+ function scrub(){
+  ticking=false;if(!wide.matches)return;
+  var vh=innerHeight,sy=scrollY;
+  if(sy<vh*1.5)word.style.setProperty('--sy',sy.toFixed(1));
+  bands.forEach(function(b){b.style.setProperty('--e',clamp((vh-b.getBoundingClientRect().top)/(vh*.75)).toFixed(3))});
+  var r=huge.getBoundingClientRect();huge.style.setProperty('--q',clamp((vh-r.top)/(vh+r.height)).toFixed(3));
+  r=big.getBoundingClientRect();big.style.setProperty('--q',clamp((vh-r.top)/r.height).toFixed(3));
+ }
+ function ask(){if(!ticking){ticking=true;requestAnimationFrame(scrub)}}
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);scrub();
+})();
+(function(){
+ var el=document.getElementById('clock');
+ function tick(){try{el.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit'}).format(new Date())+' WAT'}catch(e){}}
+ tick();setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>
