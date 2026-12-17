@@ -16,8 +16,15 @@ layout: null
 <meta property="og:title" content="{{ st.page_title | escape }}">
 <meta property="og:description" content="{{ st.share_description | escape }}">
 <meta property="og:url" content="https://freshesmarcus.github.io/">
-<meta property="og:image" content="https://freshesmarcus.github.io{{ ab.photo }}">
+<meta property="og:site_name" content="{{ st.name | escape }}">
+{%- assign share_version = site.time | date: '%Y%m%d%H%M' -%}
+{%- assign share_image = 'https://freshesmarcus.github.io' | append: ab.photo | append: '?v=' | append: share_version %}
+<meta property="og:image" content="{{ share_image | escape }}">
+<meta property="og:image:alt" content="{{ ab.photo_description | escape }}">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ st.page_title | escape }}">
+<meta name="twitter:description" content="{{ st.share_description | escape }}">
+<meta name="twitter:image" content="{{ share_image | escape }}">
 <meta name="theme-color" content="#f2f1ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151515'/%3E%3Ctext x='14' y='46' font-family='Arial,sans-serif' font-weight='800' font-size='40' fill='%23f2f1ee'%3Ef%3C/text%3E%3Ccircle cx='46' cy='42' r='5' fill='%23d4200f'/%3E%3C/svg%3E">
 <script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion")}catch(e){}})()</script>
