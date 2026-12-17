@@ -1,0 +1,6 @@
+title: Benjamin "Freshes" Marcus
+kramdown:
+  smart_quotes: apos,apos,quot,quot
+exclude:
+  - original.html
+  - README.md

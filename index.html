@@ -1,15 +1,22 @@
+---
+layout: null
+---
+{%- assign st = site.data.site.settings -%}
+{%- assign h = site.data.site.hero -%}
+{%- assign ab = site.data.site.about -%}
+{%- assign c = site.data.site.contact -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benjamin "Freshes" Marcus | AI automations for sales</title>
-<meta name="description" content="I build AI automations that find sales leads and get them to the right person fast. n8n workflows by Benjamin &quot;Freshes&quot; Marcus, Abuja, Nigeria.">
+<title>{{ st.page_title | escape }}</title>
+<meta name="description" content="{{ st.search_description | escape }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Benjamin &quot;Freshes&quot; Marcus | AI automations for sales">
-<meta property="og:description" content="I build AI automations that find sales leads and get them to the right person fast.">
+<meta property="og:title" content="{{ st.page_title | escape }}">
+<meta property="og:description" content="{{ st.share_description | escape }}">
 <meta property="og:url" content="https://freshesmarcus.github.io/">
-<meta property="og:image" content="https://freshesmarcus.github.io/benjamin-marcus.jpg">
+<meta property="og:image" content="https://freshesmarcus.github.io{{ ab.photo }}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#f2f1ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151515'/%3E%3Ctext x='14' y='46' font-family='Arial,sans-serif' font-weight='800' font-size='40' fill='%23f2f1ee'%3Ef%3C/text%3E%3Ccircle cx='46' cy='42' r='5' fill='%23d4200f'/%3E%3C/svg%3E">
@@ -292,20 +299,20 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
 <section class="hero" id="home">
  <div class="wrap">
   <div class="meta mono">
-   <span>Benjamin "Freshes" Marcus</span>
-   <span><span>Abuja, Nigeria</span><span id="clock">UTC+1</span></span>
+   <span>{{ st.name | escape }}</span>
+   <span><span>{{ st.location | escape }}</span><span id="clock">UTC+1</span></span>
   </div>
   <span class="word" aria-hidden="true"><span><span class="ln">Benjamin</span></span><span><span class="ln">Marcus<b>.</b></span></span></span>
   <div class="hero-grid">
    <div>
-    <h1>I build AI automations that find sales leads and get them to <span class="scribble">the right person<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C40 3 90 2 140 5 S190 9 198 4"/></svg></span> fast.</h1>
-    <p class="lede">I'm a Sales Manager, and I build n8n workflows that do the manual side of lead handling for you: they find the opportunities, sort and log them, and alert the person who needs to act.</p>
+    <h1>{{ h.headline_start | escape }} <span class="scribble">{{ h.headline_underlined | escape }}<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C40 3 90 2 140 5 S190 9 198 4"/></svg></span> {{ h.headline_end | escape }}</h1>
+    <p class="lede">{{ h.intro | escape }}</p>
     <div class="btns">
      <a class="btn main" href="#projects">See my work <span aria-hidden="true">&darr;</span></a>
      <a class="btn" href="#contact">Contact me</a>
     </div>
     <ul class="dots mono" aria-label="Tools I use">
-     <li>n8n</li><li>Google Sheets</li><li>Google Gemini</li><li>Gmail</li><li>Docker</li>
+     {% for t in h.tools %}<li>{{ t | escape }}</li>{% endfor %}
     </ul>
    </div>
    <figure class="art">
@@ -375,18 +382,15 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
   <div class="about-grid">
    <div>
     <h2 class="label mono">About me</h2>
-    <p class="big">I'm Benjamin Marcus, and most people call me Freshes. I work as a Sales Manager at Allday Technologies Ltd, and in 2026 I started my own IT reseller business, ESGN Tech Services.</p>
-    <p>In n8n, I build automations for problems I see in sales, like spotting the right opportunities in time and getting each enquiry logged and in front of the right person. The tender system below runs for my own business.</p>
-    <p>I hold a BSc in Estate Management and an ND in Civil Engineering. I test and document each workflow, including what it can't do yet.</p>
+    <p class="big">{{ ab.intro | escape }}</p>
+    {% for p in ab.paragraphs %}<p>{{ p | escape }}</p>
+    {% endfor %}
    </div>
-   <img class="photo" src="benjamin-marcus.jpg" width="880" height="1100" loading="lazy" decoding="async" alt="Portrait of Benjamin Marcus in a navy shirt">
+   <img class="photo" src="{{ ab.photo | escape }}" width="880" height="1100" loading="lazy" decoding="async" alt="{{ ab.photo_description | escape }}">
   </div>
   <dl class="facts">
-   <div><dt class="mono">Now</dt><dd>Sales Manager, Allday Technologies Ltd</dd></div>
-   <div><dt class="mono">My business</dt><dd>Founder, ESGN Tech Services (2026)</dd></div>
-   <div><dt class="mono">Education</dt><dd>BSc Estate Management<br>ND Civil Engineering</dd></div>
-   <div><dt class="mono">Based in</dt><dd>Abuja, Nigeria (UTC+1)</dd></div>
-  </dl>
+   {% for f in ab.facts %}<div><dt class="mono">{{ f.label | escape }}</dt><dd>{{ f.value | escape | strip | newline_to_br | strip_newlines }}</dd></div>
+   {% endfor %}</dl>
  </div>
 </section>
 
@@ -394,103 +398,64 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
  <div class="wrap">
   <div class="work-head">
    <h2 class="huge"><span class="ln">projects</span></h2>
-   <p>Two n8n workflows I designed and built. The results come from each project's own test records on GitHub.</p>
+   <p>{{ site.data.site.projects_section.intro | escape }}</p>
   </div>
 
-  <article class="proj">
-   <div class="cover one">
-    <span class="tag mono"><i></i>Completed · V1 in a live pilot since 26 Nov 2026</span>
+  {% for pr in site.data.site.projects %}<article class="proj">
+   <div class="cover {% cycle 'one', 'two' %}">
+    <span class="tag mono"><i></i>{{ pr.status | escape }}</span>
     <div>
-     <div class="num"><span class="count" data-to="24">24</span> of 30</div>
-     <div class="cap">documented tests passed</div>
-     <h3>ESGN Tender Intelligence</h3>
+     <div class="num"><span class="count" data-to="{{ pr.big_number | escape }}">{{ pr.big_number | escape }}</span> {{ pr.after_number | escape }}</div>
+     <div class="cap">{{ pr.number_caption | escape }}</div>
+     <h3>{{ pr.title | escape }}</h3>
     </div>
    </div>
    <div class="body">
     <h4>The problem</h4>
-    <p>ESGN Tech Services sells software licences and IT equipment to institutions. The tenders that fit are posted on eTenders Nigeria among many that don't, and checking the site by hand was slow and easy to forget, so good opportunities were missed or found too late.</p>
+    <p>{{ pr.problem | escape }}</p>
     <h4>What I built</h4>
     <ol>
-     <li>Every 6 hours, n8n reads the ICT and Software category of eTenders Nigeria.</li>
-     <li>It opens each tender, reads the submission deadline and drops the ones that have closed.</li>
-     <li>Google Gemini sorts each remaining tender into GO, VERIFY, PARTNER or NO-GO, with a reason. Anything it can't place goes to VERIFY for a person to check.</li>
-     <li>Every tender is logged in Google Sheets, and GO and VERIFY tenders send one email alert each.</li>
-     <li>A separate workflow emails me if a run fails.</li>
-    </ol>
-    <p>An early version emailed the same tender on every run, and one tender sent five identical alerts. I traced the cause and fixed it, so a tender that has already been alerted is now skipped.</p>
-    <h4>Results so far</h4>
+     {% for x in pr.steps %}<li>{{ x | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+     {% endfor %}</ol>
+    {% if pr.extra_paragraph and pr.extra_paragraph != "" %}<p>{{ pr.extra_paragraph | escape }}</p>
+    {% endif %}<h4>Results so far</h4>
     <ul class="results">
-     <li><strong>4 runs a day</strong> scheduled in the live pilot</li>
-     <li>On 27 Nov, a tender that had already been alerted was skipped, with no repeat email.</li>
-     <li>On 28 Nov, two real network failures each sent me an error alert.</li>
-    </ul>
+     {% for x in pr.results %}<li>{{ x | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+     {% endfor %}</ul>
     <h4>Tools</h4>
-    <ul class="chips"><li>n8n (self-hosted, Docker)</li><li>Google Gemini</li><li>Google Sheets</li><li>Gmail</li></ul>
-    <p class="note">Time saved hasn't been measured yet.</p>
-    <a class="repo" href="https://github.com/FRESHESMARCUS/esgn-tender-intelligence">See the code and test record on GitHub <span aria-hidden="true">&nearr;</span></a>
+    <ul class="chips">{% for t in pr.tools %}<li>{{ t | escape }}</li>{% endfor %}</ul>
+    {% if pr.note and pr.note != "" %}<p class="note">{{ pr.note | escape }}</p>
+    {% endif %}{% if pr.link and pr.link != "" %}<a class="repo" href="{{ pr.link | escape }}">{{ pr.link_text | default: "See it on GitHub" | escape }} <span aria-hidden="true">&nearr;</span></a>{% endif %}
    </div>
   </article>
-
-  <article class="proj">
-   <div class="cover two">
-    <span class="tag mono"><i></i>Working demo · not yet in live use</span>
-    <div>
-     <div class="num"><span class="count" data-to="19">19</span> passed</div>
-     <div class="cap">0 failed, 60 still to run, from 79 defined tests</div>
-     <h3>Sales Enquiry Assistant</h3>
-    </div>
-   </div>
-   <div class="body">
-    <h4>The problem</h4>
-    <p>When sales enquiries are handled by hand, details go missing, replies are slow, staff type the same data again, and when something breaks nobody notices.</p>
-    <h4>What I built</h4>
-    <ol>
-     <li>A customer fills in an enquiry form, and n8n tidies and checks the details.</li>
-     <li>Valid enquiries are saved to a Leads tab in Google Sheets, and the salesperson gets an email straight away. The record is then marked as Sent.</li>
-     <li>If the phone number looks wrong but the email is fine, the enquiry is still accepted and the salesperson's email carries a warning.</li>
-     <li>Invalid enquiries are saved to a separate tab with the reason and no personal details, and the customer is shown why.</li>
-     <li>A separate workflow emails the owner if a run fails.</li>
-    </ol>
-    <h4>Results so far</h4>
-    <ul class="results">
-     <li>In a deliberate failure test, the owner alert email arrived automatically.</li>
-     <li>Valid and invalid enquiries each took the right path in controlled test runs.</li>
-    </ul>
-    <h4>Tools</h4>
-    <ul class="chips"><li>n8n</li><li>n8n Forms</li><li>Google Sheets</li><li>Gmail</li></ul>
-    <p class="note">This is a demo built and tested with test enquiries. It hasn't been used with real customers.</p>
-    <a class="repo" href="https://github.com/FRESHESMARCUS/sales-enquiry-assistant">See the case study and screenshots on GitHub <span aria-hidden="true">&nearr;</span></a>
-   </div>
-  </article>
+  {% endfor %}
  </div>
 </section>
 
 <section class="contact" id="contact">
  <div class="wrap">
   <p class="label mono">Contact</p>
-  <h2>Let's talk about your leads</h2>
+  <h2>{{ c.heading | escape }}</h2>
   <div class="contact-grid">
    <div>
-    <p>If enquiries or opportunities are slipping through in your business, tell me how you handle them today and I'll suggest what an automation could do for you.</p>
-    <h3 class="mono sub">What I can build for you</h3>
+    <p>{{ c.intro | escape }}</p>
+    <h3 class="mono sub">{{ c.services_heading | escape }}</h3>
     <ul class="can">
-     <li>Lead capture from a form into Google Sheets, with an instant email to your salesperson</li>
-     <li>AI sorting of leads, enquiries or tenders, with a reason for each</li>
-     <li>Error alerts and duplicate protection for an n8n workflow you already have</li>
-    </ul>
+     {% for x in c.services %}<li>{{ x | escape }}</li>
+     {% endfor %}</ul>
    </div>
    <div class="ways">
-    <div><span class="mono">Email</span><a href="mailto:marcusautomations@gmail.com">marcusautomations@gmail.com</a></div>
-    <div><span class="mono">WhatsApp</span><a href="https://wa.me/2349063468586">+234 906 346 8586</a></div>
-    <div><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/benjamin-marcus-2862a8272/">Benjamin Marcus</a></div>
-    <div><span class="mono">GitHub</span><a href="https://github.com/FRESHESMARCUS">FRESHESMARCUS</a></div>
-    <div><span class="mono">X</span><a href="https://x.com/freshesmarcus">@freshesmarcus</a></div>
+    {% if c.email and c.email != "" %}<div><span class="mono">Email</span><a href="mailto:{{ c.email | strip | escape }}">{{ c.email | strip | escape }}</a></div>{% endif %}
+    {% if c.whatsapp and c.whatsapp != "" %}<div><span class="mono">WhatsApp</span><a href="https://wa.me/{{ c.whatsapp | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | escape }}">{{ c.whatsapp | escape }}</a></div>{% endif %}
+    {% if c.linkedin_link and c.linkedin_link != "" %}<div><span class="mono">LinkedIn</span><a href="{{ c.linkedin_link | strip | escape }}">{{ c.linkedin_name | escape }}</a></div>{% endif %}
+    {% if c.github_username and c.github_username != "" %}<div><span class="mono">GitHub</span><a href="https://github.com/{{ c.github_username | strip | escape }}">{{ c.github_username | strip | escape }}</a></div>{% endif %}
+    {% if c.x_username and c.x_username != "" %}<div><span class="mono">X</span><a href="https://x.com/{{ c.x_username | strip | remove: '@' | escape }}">@{{ c.x_username | strip | remove: '@' | escape }}</a></div>{% endif %}
    </div>
   </div>
   <span class="bigword" aria-hidden="true"><span><span class="ln">Benjamin</span></span><span><span class="ln">Marcus.</span></span></span>
   <footer class="foot mono">
-   <span>© 2026 Benjamin "Freshes" Marcus</span>
-   <span>Abuja, Nigeria</span>
+   <span>© {{ site.time | date: "%Y" }} {{ st.name | escape }}</span>
+   <span>{{ st.location | escape }}</span>
   </footer>
  </div>
 </section>
