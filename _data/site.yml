@@ -1,14 +1,21 @@
 settings:
   name: Benjamin "Freshes" Marcus
-  location: Abuja, Nigeria
+  location: Lagos, Nigeria
   page_title: Benjamin "Freshes" Marcus | AI automations for sales
-  search_description: I build AI automations that find sales leads and get them to the right person fast. n8n workflows by Benjamin "Freshes" Marcus, Abuja, Nigeria.
-  share_description: I build AI automations that find sales leads and get them to the right person fast.
+  search_description: >-
+    I build AI automations that find sales leads and get them to the right
+    person fast. n8n workflows by Benjamin "Freshes" Marcus, Abuja, Nigeria.
+  share_description: >-
+    I build AI automations that find sales leads and get them to the right
+    person fast.
 hero:
   headline_start: I build AI automations that find sales leads and get them to
   headline_underlined: the right person
   headline_end: fast.
-  intro: "I'm a Sales Manager, and I build n8n workflows that do the manual side of lead handling for you: they find the opportunities, sort and log them, and alert the person who needs to act."
+  intro: >-
+    I'm a Sales Manager, and I build n8n workflows that do the manual side of
+    lead handling for you: they find the opportunities, sort and log them, and
+    alert the person who needs to act.
   tools:
     - n8n
     - Google Sheets
@@ -16,10 +23,18 @@ hero:
     - Gmail
     - Docker
 about:
-  intro: I'm Benjamin Marcus, and most people call me Freshes. I work as a Sales Manager at Allday Technologies Ltd, and in 2026 I started my own IT reseller business, ESGN Tech Services.
+  intro: >-
+    I'm Benjamin Marcus, and most people call me Freshes. I work as a Sales
+    Manager at Allday Technologies Ltd, and in 2026 I started my own IT reseller
+    business, ESGN Tech Services.
   paragraphs:
-    - In n8n, I build automations for problems I see in sales, like spotting the right opportunities in time and getting each enquiry logged and in front of the right person. The tender system below runs for my own business.
-    - I hold a BSc in Estate Management and an ND in Civil Engineering. I test and document each workflow, including what it can't do yet.
+    - >-
+      In n8n, I build automations for problems I see in sales, like spotting the
+      right opportunities in time and getting each enquiry logged and in front
+      of the right person. The tender system below runs for my own business.
+    - >-
+      I hold a BSc in Estate Management and an ND in Civil Engineering. I test
+      and document each workflow, including what it can't do yet.
   photo: /images/benjamin-marcus.jpg
   photo_description: Portrait of Benjamin Marcus in a navy shirt
   facts:
@@ -34,24 +49,44 @@ about:
     - label: Based in
       value: Abuja, Nigeria (UTC+1)
 projects_section:
-  intro: Two n8n workflows I designed and built. The results come from each project's own test records on GitHub.
+  intro: >-
+    Two n8n workflows I designed and built. The results come from each project's
+    own test records on GitHub.
 projects:
   - title: ESGN Tender Intelligence
     status: Completed · V1 in a live pilot since 26 Nov 2026
     big_number: 24
     after_number: of 30
     number_caption: documented tests passed
-    problem: ESGN Tech Services sells software licences and IT equipment to institutions. The tenders that fit are posted on eTenders Nigeria among many that don't, and checking the site by hand was slow and easy to forget, so good opportunities were missed or found too late.
+    problem: >-
+      ESGN Tech Services sells software licences and IT equipment to
+      institutions. The tenders that fit are posted on eTenders Nigeria among
+      many that don't, and checking the site by hand was slow and easy to
+      forget, so good opportunities were missed or found too late.
     steps:
-      - Every 6 hours, n8n reads the ICT and Software category of eTenders Nigeria.
-      - It opens each tender, reads the submission deadline and drops the ones that have closed.
-      - Google Gemini sorts each remaining tender into GO, VERIFY, PARTNER or NO-GO, with a reason. Anything it can't place goes to VERIFY for a person to check.
-      - Every tender is logged in Google Sheets, and GO and VERIFY tenders send one email alert each.
+      - >-
+        Every 6 hours, n8n reads the ICT and Software category of eTenders
+        Nigeria.
+      - >-
+        It opens each tender, reads the submission deadline and drops the ones
+        that have closed.
+      - >-
+        Google Gemini sorts each remaining tender into GO, VERIFY, PARTNER or
+        NO-GO, with a reason. Anything it can't place goes to VERIFY for a
+        person to check.
+      - >-
+        Every tender is logged in Google Sheets, and GO and VERIFY tenders send
+        one email alert each.
       - A separate workflow emails me if a run fails.
-    extra_paragraph: An early version emailed the same tender on every run, and one tender sent five identical alerts. I traced the cause and fixed it, so a tender that has already been alerted is now skipped.
+    extra_paragraph: >-
+      An early version emailed the same tender on every run, and one tender sent
+      five identical alerts. I traced the cause and fixed it, so a tender that
+      has already been alerted is now skipped.
     results:
       - "**4 runs a day** scheduled in the live pilot"
-      - On 27 Nov, a tender that had already been alerted was skipped, with no repeat email.
+      - >-
+        On 27 Nov, a tender that had already been alerted was skipped, with no
+        repeat email.
       - On 28 Nov, two real network failures each sent me an error alert.
     tools:
       - n8n (self-hosted, Docker)
@@ -66,31 +101,53 @@ projects:
     big_number: 19
     after_number: passed
     number_caption: 0 failed, 60 still to run, from 79 defined tests
-    problem: When sales enquiries are handled by hand, details go missing, replies are slow, staff type the same data again, and when something breaks nobody notices.
+    problem: >-
+      When sales enquiries are handled by hand, details go missing, replies are
+      slow, staff type the same data again, and when something breaks nobody
+      notices.
     steps:
-      - A customer fills in an enquiry form, and n8n tidies and checks the details.
-      - Valid enquiries are saved to a Leads tab in Google Sheets, and the salesperson gets an email straight away. The record is then marked as Sent.
-      - If the phone number looks wrong but the email is fine, the enquiry is still accepted and the salesperson's email carries a warning.
-      - Invalid enquiries are saved to a separate tab with the reason and no personal details, and the customer is shown why.
+      - >-
+        A customer fills in an enquiry form, and n8n tidies and checks the
+        details.
+      - >-
+        Valid enquiries are saved to a Leads tab in Google Sheets, and the
+        salesperson gets an email straight away. The record is then marked as
+        Sent.
+      - >-
+        If the phone number looks wrong but the email is fine, the enquiry is
+        still accepted and the salesperson's email carries a warning.
+      - >-
+        Invalid enquiries are saved to a separate tab with the reason and no
+        personal details, and the customer is shown why.
       - A separate workflow emails the owner if a run fails.
-    extra_paragraph: ""
     results:
-      - In a deliberate failure test, the owner alert email arrived automatically.
-      - Valid and invalid enquiries each took the right path in controlled test runs.
+      - >-
+        In a deliberate failure test, the owner alert email arrived
+        automatically.
+      - >-
+        Valid and invalid enquiries each took the right path in controlled test
+        runs.
     tools:
       - n8n
       - n8n Forms
       - Google Sheets
       - Gmail
-    note: This is a demo built and tested with test enquiries. It hasn't been used with real customers.
+    note: >-
+      This is a demo built and tested with test enquiries. It hasn't been used
+      with real customers.
     link: https://github.com/FRESHESMARCUS/sales-enquiry-assistant
     link_text: See the case study and screenshots on GitHub
 contact:
   heading: Let's talk about your leads
-  intro: If enquiries or opportunities are slipping through in your business, tell me how you handle them today and I'll suggest what an automation could do for you.
+  intro: >-
+    If enquiries or opportunities are slipping through in your business, tell me
+    how you handle them today and I'll suggest what an automation could do for
+    you.
   services_heading: What I can build for you
   services:
-    - Lead capture from a form into Google Sheets, with an instant email to your salesperson
+    - >-
+      Lead capture from a form into Google Sheets, with an instant email to your
+      salesperson
     - AI sorting of leads, enquiries or tenders, with a reason for each
     - Error alerts and duplicate protection for an n8n workflow you already have
   email: marcusautomations@gmail.com
