@@ -76,7 +76,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6p
 .hero{padding-top:clamp(28px,5vw,64px)}
 .meta{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--soft)}
 .meta span span+span{margin-left:14px}
-.word{display:block;font-weight:800;font-size:clamp(64px,18.5vw,268px);line-height:.86;letter-spacing:-.065em;margin:clamp(18px,3vw,36px) 0 clamp(24px,4vw,48px) -.04em;white-space:nowrap}
+.word{display:block;font-weight:800;font-size:clamp(56px,7vw,104px);line-height:.86;letter-spacing:-.065em;margin:clamp(18px,3vw,36px) 0 clamp(24px,4vw,48px) -.04em;white-space:nowrap}
 .word b{color:var(--red)}
 .word>span,.bigword>span{display:block}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:end;padding-bottom:clamp(48px,7vw,104px)}
@@ -99,9 +99,22 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6p
 .art .s{font:500 11.5px var(--sans);fill:var(--soft)}
 .art .w{font:600 11px var(--sans);fill:var(--on)}
 .art .wi{fill:var(--bg)}
+.proof{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(12px,1.6vw,20px)}
+.pcard{display:flex;flex-direction:column;gap:10px;border-radius:var(--r);padding:clamp(18px,2vw,26px);text-decoration:none;color:var(--ink);transition:transform .3s var(--ease)}
+.pcard.one{background:var(--tint1)}
+.pcard.two{background:var(--tint2)}
+.pcard:hover{transform:translateY(-3px)}
+.pcard:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.pcard .tag{font-size:11.5px}
+.pcard h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;margin:4px 0 0}
+.pcard .pnum{font-weight:700;font-variant-numeric:tabular-nums}
+.pcard .pnum span{color:var(--soft);font-weight:500}
+.pcard p{color:var(--soft);margin:0}
+.pcard .go{margin-top:auto;font-weight:600}
 
 /* about band */
 .about{background:var(--sage);color:var(--sage-ink);padding-block:clamp(56px,8vw,120px);border-radius:var(--r) var(--r) 0 0}
+.about+.contact{box-shadow:0 calc(-1 * var(--r)) 0 0 var(--sage)}
 .about-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px)}
 .about .label{color:var(--sage-soft);margin-bottom:18px}
 .about .big{font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.18;max-width:26ch;margin-bottom:28px}
@@ -162,6 +175,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6p
 @media(max-width:900px){
  .hero-grid,.about-grid,.proj,.contact-grid,.work-head{grid-template-columns:minmax(0,1fr)}
  .cover{position:relative;top:auto;min-height:280px}
+ .hero .art{order:3}
  .photo{max-width:280px;aspect-ratio:1}
 }
 @media(max-width:700px){
@@ -228,6 +242,7 @@ html.motion .scribble svg{animation:wipe 1s var(--ease-io) both 1.3s}
 html.motion .lede{animation:up 1.2s var(--ease) both .75s}
 html.motion .btns{animation:up 1.2s var(--ease) both .85s}
 html.motion .dots{animation:up 1.2s var(--ease) both .95s}
+html.motion .proof{animation:up 1.2s var(--ease) both 1.05s}
 html.motion .art{animation:zoomIn 1.5s var(--ease) both .5s}
 html.motion .art .flow{stroke-dasharray:1;animation:draw 1s var(--ease-io) both 1.25s}
 html.motion .art .flow+.flow{animation-delay:1.5s}
@@ -278,8 +293,8 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
  <nav class="pill mono" aria-label="Main">
   <a class="brand" href="#home">freshes<b>.</b></a>
   <div class="links">
-   <a href="#about">About</a>
    <a href="#projects">Projects</a>
+   <a href="#about">About</a>
    <a href="#contact">Contact</a>
   </div>
   <button class="mode" type="button" hidden aria-label="Switch to dark mode" title="Switch to dark mode">
@@ -295,8 +310,8 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
  <ol>
   <li class="track" aria-hidden="true"><i></i></li>
   <li data-s="home"><a href="#home"><span class="dot"></span><span class="n">01</span><span class="t">Home</span></a></li>
-  <li data-s="about"><a href="#about"><span class="dot"></span><span class="n">02</span><span class="t">About</span></a></li>
-  <li data-s="projects"><a href="#projects"><span class="dot"></span><span class="n">03</span><span class="t">Projects</span></a></li>
+  <li data-s="projects"><a href="#projects"><span class="dot"></span><span class="n">02</span><span class="t">Projects</span></a></li>
+  <li data-s="about"><a href="#about"><span class="dot"></span><span class="n">03</span><span class="t">About</span></a></li>
   <li data-s="contact"><a href="#contact"><span class="dot"></span><span class="n">04</span><span class="t">Contact</span></a></li>
  </ol>
  <span class="pct mono" aria-hidden="true">0%</span>
@@ -380,26 +395,19 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
     <text x="356" y="428" class="s">Alert to the right person</text>
    </svg>
    </figure>
+   <div class="proof" aria-label="My projects">
+    {% for pr in site.data.site.projects limit: 2 %}<a class="pcard {% cycle 'proof': 'one', 'two' %}" href="#project-{{ forloop.index }}">
+     <span class="tag mono"><i></i>{{ pr.status | escape }}</span>
+     <h3>{{ pr.title | escape }}</h3>
+     {% if pr.big_number %}<div class="pnum">{{ pr.big_number | escape }} {{ pr.after_number | escape }} <span>{{ pr.number_caption | escape }}</span></div>{% endif %}
+     {% if pr.summary and pr.summary != "" %}<p>{{ pr.summary | escape }}</p>{% endif %}
+     <span class="go">See how it works <span aria-hidden="true">&darr;</span></span>
+    </a>
+    {% endfor %}</div>
   </div>
  </div>
 </section>
 
-<section class="about" id="about">
- <div class="wrap">
-  <div class="about-grid">
-   <div>
-    <h2 class="label mono">About me</h2>
-    <p class="big">{{ ab.intro | escape }}</p>
-    {% for p in ab.paragraphs %}<p>{{ p | escape }}</p>
-    {% endfor %}
-   </div>
-   <img class="photo" src="{{ ab.photo | escape }}" width="880" height="1100" loading="lazy" decoding="async" alt="{{ ab.photo_description | escape }}">
-  </div>
-  <dl class="facts">
-   {% for f in ab.facts %}<div><dt class="mono">{{ f.label | escape }}</dt><dd>{{ f.value | escape | strip | newline_to_br | strip_newlines }}</dd></div>
-   {% endfor %}</dl>
- </div>
-</section>
 
 <section class="work" id="projects">
  <div class="wrap">
@@ -408,8 +416,8 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
    <p>{{ site.data.site.projects_section.intro | escape }}</p>
   </div>
 
-  {% for pr in site.data.site.projects %}<article class="proj">
-   <div class="cover {% cycle 'one', 'two' %}">
+  {% for pr in site.data.site.projects %}<article class="proj" id="project-{{ forloop.index }}">
+   <div class="cover {% cycle 'covers': 'one', 'two' %}">
     <span class="tag mono"><i></i>{{ pr.status | escape }}</span>
     <div>
      <div class="num"><span class="count" data-to="{{ pr.big_number | escape }}">{{ pr.big_number | escape }}</span> {{ pr.after_number | escape }}</div>
@@ -436,6 +444,23 @@ html.motion .cover.r.in>*{opacity:1;translate:0 0}
    </div>
   </article>
   {% endfor %}
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div class="about-grid">
+   <div>
+    <h2 class="label mono">About me</h2>
+    <p class="big">{{ ab.intro | escape }}</p>
+    {% for p in ab.paragraphs %}<p>{{ p | escape }}</p>
+    {% endfor %}
+   </div>
+   <img class="photo" src="{{ ab.photo | escape }}" width="880" height="1100" loading="lazy" decoding="async" alt="{{ ab.photo_description | escape }}">
+  </div>
+  <dl class="facts">
+   {% for f in ab.facts %}<div><dt class="mono">{{ f.label | escape }}</dt><dd>{{ f.value | escape | strip | newline_to_br | strip_newlines }}</dd></div>
+   {% endfor %}</dl>
  </div>
 </section>
 
