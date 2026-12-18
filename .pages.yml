@@ -101,6 +101,10 @@ content:
           - name: status
             label: Status line
             type: string
+          - name: summary
+            label: Short summary for the top of the page
+            type: string
+            description: One sentence shown in the project card near the top of your site.
           - name: big_number
             label: Big number
             type: number
