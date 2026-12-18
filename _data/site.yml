@@ -55,6 +55,7 @@ projects_section:
 projects:
   - title: ESGN Tender Intelligence
     status: Completed · V1 in a live pilot since 26 Nov 2026
+    summary: Reads eTenders Nigeria 4 times a day and emails an alert for each tender worth checking.
     big_number: 24
     after_number: of 30
     number_caption: documented tests passed
@@ -98,6 +99,7 @@ projects:
     link_text: See the code and test record on GitHub
   - title: Sales Enquiry Assistant
     status: Working demo · not yet in live use
+    summary: Saves each valid enquiry to Google Sheets and emails the salesperson straight away.
     big_number: 19
     after_number: passed
     number_caption: 0 failed, 60 still to run, from 79 defined tests
